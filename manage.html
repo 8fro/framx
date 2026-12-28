@@ -3,50 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manage Prices & Products — FramX Owner Tool</title>
-  <meta name="description" content="Zero-cost FramX owner tool to edit prices, sizes, stock status, and WhatsApp details, then export updated JSON files for GitHub Pages." />
+  <title>Manage Prices — FramX</title>
+  <meta name="description" content="Zero-cost FramX owner tool to edit prices, sizes, stock status, and WhatsApp details, then download updated JSON for GitHub Pages." />
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header id="site-header"></header>
 
-  <main class="container">
-    <section class="page-hero" style="border-bottom:none;padding-bottom:16px">
-      <div class="eyebrow">Owner Tool • Zero-Cost Editor</div>
-      <h1>Easy Price & Product <span class="text-accent">Manager</span></h1>
-      <p>
-        Yahan se aap bina code likhe kisi bhi frame ka <strong>price, size price, stock status, ya WhatsApp number</strong> change kar sakte ho.
-        Changes complete hone ke baad <strong>Download products.json</strong> dabao aur GitHub repo ke <code>data/</code> folder me replace kar do — live website turant update ho jayegi!
-      </p>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Owner Tool</span>
+        <h1>Price &amp; Product Manager</h1>
+        <p>Change any price, size price, stock status, or WhatsApp number below — then download <code>products.json</code> and replace it in GitHub <code>data/</code> folder.</p>
+      </div>
     </section>
 
-    <div class="notice-box" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <div>
-        <strong>How to update live website (Free GitHub Pages):</strong>
-        <span class="muted"> 1) Edit prices below → 2) Click <strong>Download products.json</strong> → 3) Upload & replace <code>data/products.json</code> in your GitHub repository.</span>
-      </div>
-      <span id="draft-badge" class="badge badge-stock-in">Synced with live JSON</span>
-    </div>
-
-    <!-- Action Bar -->
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center">
-      <button class="btn btn-primary" id="btn-download-products">↓ Download products.json</button>
-      <button class="btn btn-outline" id="btn-copy-products">Copy products.json</button>
-      <button class="btn btn-outline" id="btn-add-product">+ Add New Product</button>
-      <button class="btn btn-ghost small" id="btn-reset-live">Reset to live JSON</button>
-    </div>
-
-    <div class="manage-layout">
-      <!-- Quick Price & Stock Table -->
-      <section class="panel" style="padding:20px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
-          <div>
-            <h2>Quick Price & Stock Editor</h2>
-            <p class="small muted">Edit base price, individual size prices, or availability directly in the table.</p>
-          </div>
-          <input type="search" id="manage-search" class="input" style="max-width:260px" placeholder="Filter by ID or name..." />
+    <section class="section-tight" style="padding-bottom:88px">
+      <div class="container manage-layout">
+        <div class="notice-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <span><strong>3 Steps:</strong> 1) Edit prices below → 2) Click <strong>Download products.json</strong> → 3) Replace <code>data/products.json</code> on GitHub.</span>
+          <span id="draft-badge" class="badge badge-stock-in">Synced</span>
         </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-dark" id="btn-download-products">↓ Download products.json</button>
+          <button class="btn btn-outline" id="btn-copy-products">Copy JSON</button>
+          <button class="btn btn-outline-subtle" id="btn-add-product">+ Add Product</button>
+          <button class="btn btn-ghost small" id="btn-reset-live">Reset</button>
+        </div>
+
         <div class="table-wrap">
           <table class="manage-table">
             <thead>
@@ -54,7 +41,7 @@
                 <th>ID</th>
                 <th>Product</th>
                 <th>Category</th>
-                <th>Base Price (₹)</th>
+                <th>Base (₹)</th>
                 <th>Size Prices (₹)</th>
                 <th>Stock</th>
                 <th>Flags</th>
@@ -64,116 +51,110 @@
             <tbody id="manage-tbody"></tbody>
           </table>
         </div>
-      </section>
 
-      <!-- Add / Edit Product Form -->
-      <section class="panel panel-accent" id="editor-panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-          <h2 id="form-title">Add New Product</h2>
-          <button class="btn btn-ghost btn-sm" id="btn-cancel-edit" style="display:none">Cancel Edit</button>
-        </div>
-        <form id="product-form" class="form-grid">
-          <div class="form-field">
-            <label for="f-id">Product ID (e.g. FX013)</label>
-            <input id="f-id" class="input mono" required placeholder="FX013" />
+        <section class="panel panel-soft" id="editor-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+            <h2 id="form-title">Add New Product</h2>
+            <button class="btn btn-ghost btn-sm" id="btn-cancel-edit" style="display:none">Cancel Edit</button>
           </div>
-          <div class="form-field">
-            <label for="f-name">Product Name</label>
-            <input id="f-name" class="input" required placeholder="e.g. MS Dhoni Iconic Frame" />
-          </div>
-          <div class="form-field">
-            <label for="f-category">Category</label>
-            <select id="f-category" class="select" required></select>
-          </div>
-          <div class="form-field">
-            <label for="f-price">Base / Default Price (₹)</label>
-            <input id="f-price" type="number" min="0" step="1" class="input mono" required placeholder="399" />
-          </div>
-          <div class="form-field">
-            <label for="f-stock">Availability Status</label>
-            <select id="f-stock" class="select">
-              <option value="in_stock">In Stock</option>
-              <option value="made_to_order">Made to Order</option>
-              <option value="out_of_stock">Out of Stock</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="f-material">Material / Finish</label>
-            <input id="f-material" class="input" placeholder="Matte Black Wood + Clear Acrylic" />
-          </div>
-          <div class="form-field full">
-            <label>Available Sizes & Individual Prices (₹)</label>
-            <div id="sizes-editor"></div>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-add-size" style="width:fit-content;margin-top:4px">+ Add Size</button>
-          </div>
-          <div class="form-field full">
-            <label for="f-images">Product Image URLs (one per line — supports local paths & Google Drive share links!)</label>
-            <textarea id="f-images" rows="3" class="textarea mono small" placeholder="assets/images/cricket-frame.jpg&#10;https://drive.google.com/file/d/YOUR_FILE_ID/view"></textarea>
-          </div>
-          <div class="form-field full">
-            <label for="f-desc">Description</label>
-            <textarea id="f-desc" rows="3" class="textarea" placeholder="Short description of the frame, finish, and gifting use..."></textarea>
-          </div>
-          <div class="form-field full" style="flex-direction:row;gap:20px;align-items:center;flex-wrap:wrap">
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff">
-              <input type="checkbox" id="f-featured" /> Featured on Home
-            </label>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff">
-              <input type="checkbox" id="f-new" /> Mark as New Arrival
-            </label>
-          </div>
-          <div class="form-field full" style="flex-direction:row;gap:10px;margin-top:6px">
-            <button type="submit" class="btn btn-primary">Save Product to Draft</button>
-            <span class="small muted" style="align-self:center">Remember to click Download products.json when done.</span>
-          </div>
-        </form>
-      </section>
+          <form id="product-form" class="form-grid">
+            <div class="form-field">
+              <label for="f-id">Product ID</label>
+              <input id="f-id" class="input mono" required placeholder="FX013" />
+            </div>
+            <div class="form-field">
+              <label for="f-name">Product Name</label>
+              <input id="f-name" class="input" required placeholder="MS Dhoni Iconic Frame" />
+            </div>
+            <div class="form-field">
+              <label for="f-category">Category</label>
+              <select id="f-category" class="select" required></select>
+            </div>
+            <div class="form-field">
+              <label for="f-price">Base Price (₹)</label>
+              <input id="f-price" type="number" min="0" step="1" class="input mono" required placeholder="399" />
+            </div>
+            <div class="form-field">
+              <label for="f-stock">Stock Status</label>
+              <select id="f-stock" class="select">
+                <option value="in_stock">In Stock</option>
+                <option value="made_to_order">Made to Order</option>
+                <option value="out_of_stock">Out of Stock</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-material">Material / Finish</label>
+              <input id="f-material" class="input" placeholder="Matte Black Wood + Clear Acrylic" />
+            </div>
+            <div class="form-field full">
+              <label>Sizes &amp; Prices (₹)</label>
+              <div id="sizes-editor"></div>
+              <button type="button" class="btn btn-outline-subtle btn-sm" id="btn-add-size" style="width:fit-content;margin-top:4px">+ Add Size</button>
+            </div>
+            <div class="form-field full">
+              <label for="f-images">Images (one per line — local paths or Google Drive links)</label>
+              <textarea id="f-images" rows="3" class="textarea mono small" placeholder="assets/images/cricket-frame.jpg"></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="f-desc">Description</label>
+              <textarea id="f-desc" rows="3" class="textarea"></textarea>
+            </div>
+            <div class="form-field full" style="flex-direction:row;gap:20px;align-items:center;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0">
+                <input type="checkbox" id="f-featured" /> Featured on Home
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0">
+                <input type="checkbox" id="f-new" /> Mark as New Arrival
+              </label>
+            </div>
+            <div class="form-field full" style="flex-direction:row;gap:12px;margin-top:6px">
+              <button type="submit" class="btn btn-dark">Save to Draft</button>
+            </div>
+          </form>
+        </section>
 
-      <!-- Store Config Editor -->
-      <section class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
-          <div>
-            <h2>Business & WhatsApp Settings (<code>config.json</code>)</h2>
-            <p class="small muted">Update your WhatsApp number, website URL (for QR code), Instagram, address, or delivery note.</p>
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+            <h2>Store Settings (<code>config.json</code>)</h2>
+            <button class="btn btn-outline btn-sm" id="btn-download-config">↓ Download config.json</button>
           </div>
-          <button class="btn btn-outline btn-sm" id="btn-download-config">↓ Download config.json</button>
-        </div>
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="c-wa">WhatsApp Number (with country code, digits only)</label>
-            <input id="c-wa" class="input mono" placeholder="918054608268" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="c-wa">WhatsApp Number (digits only)</label>
+              <input id="c-wa" class="input mono" placeholder="918054608268" />
+            </div>
+            <div class="form-field">
+              <label for="c-wa-display">Display Number</label>
+              <input id="c-wa-display" class="input mono" placeholder="+91 80546 08268" />
+            </div>
+            <div class="form-field">
+              <label for="c-url">Live Website URL (QR Code)</label>
+              <input id="c-url" class="input mono" placeholder="https://8fro.github.io/framx/" />
+            </div>
+            <div class="form-field">
+              <label for="c-currency">Currency Symbol</label>
+              <input id="c-currency" class="input mono" placeholder="₹" />
+            </div>
+            <div class="form-field">
+              <label for="c-ig">Instagram URL</label>
+              <input id="c-ig" class="input" placeholder="https://instagram.com/theframX" />
+            </div>
+            <div class="form-field">
+              <label for="c-ig-handle">Instagram Handle</label>
+              <input id="c-ig-handle" class="input" placeholder="@theframX" />
+            </div>
+            <div class="form-field full">
+              <label for="c-hours">Working Hours</label>
+              <input id="c-hours" class="input" />
+            </div>
+            <div class="form-field full">
+              <label for="c-delivery">Delivery Confirmation Message</label>
+              <textarea id="c-delivery" rows="2" class="textarea"></textarea>
+            </div>
           </div>
-          <div class="form-field">
-            <label for="c-wa-display">Display Number</label>
-            <input id="c-wa-display" class="input mono" placeholder="+91 80546 08268" />
-          </div>
-          <div class="form-field">
-            <label for="c-url">Live Website URL (used for QR code)</label>
-            <input id="c-url" class="input mono" placeholder="https://8fro.github.io/framx/" />
-          </div>
-          <div class="form-field">
-            <label for="c-currency">Currency Symbol</label>
-            <input id="c-currency" class="input mono" placeholder="₹" />
-          </div>
-          <div class="form-field">
-            <label for="c-ig">Instagram URL</label>
-            <input id="c-ig" class="input" placeholder="https://instagram.com/theframX" />
-          </div>
-          <div class="form-field">
-            <label for="c-ig-handle">Instagram Handle</label>
-            <input id="c-ig-handle" class="input" placeholder="@theframX" />
-          </div>
-          <div class="form-field full">
-            <label for="c-hours">Working Hours</label>
-            <input id="c-hours" class="input" />
-          </div>
-          <div class="form-field full">
-            <label for="c-delivery">Delivery Confirmation Message</label>
-            <textarea id="c-delivery" rows="2" class="textarea"></textarea>
-          </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer id="site-footer"></footer>
@@ -183,7 +164,7 @@
     (async () => {
       try {
         const { config, data } = await FramX.init('manage');
-        const DRAFT_KEY = 'framx_products_draft_v1';
+        const DRAFT_KEY = 'framx_products_draft_v2';
         let workingData = structuredClone(data);
         let workingConfig = structuredClone(config);
         let editingIndex = -1;
@@ -194,12 +175,12 @@
             const parsed = JSON.parse(savedDraft);
             if (Array.isArray(parsed.products)) {
               workingData = parsed;
-              markDirty('Unsaved local draft loaded');
+              markDirty('Unsaved Draft');
             }
           } catch {}
         }
 
-        function markDirty(text = 'Unsaved changes — download products.json') {
+        function markDirty(text = 'Unsaved — Download JSON') {
           const b = document.getElementById('draft-badge');
           b.textContent = text;
           b.className = 'badge badge-stock-order';
@@ -208,7 +189,7 @@
 
         function markClean() {
           const b = document.getElementById('draft-badge');
-          b.textContent = 'Synced with live JSON';
+          b.textContent = 'Synced';
           b.className = 'badge badge-stock-in';
           localStorage.removeItem(DRAFT_KEY);
         }
@@ -221,16 +202,13 @@
           a.download = filename;
           a.click();
           URL.revokeObjectURL(url);
-          FramX.showToast(`Downloaded ${filename}! Replace it inside data/ on GitHub.`);
+          FramX.showToast(`Downloaded ${filename}! Replace inside data/ on GitHub.`);
         }
 
-        // Populate category dropdown
-        const catSelect = document.getElementById('f-category');
-        catSelect.innerHTML = (workingData.categories || [])
+        document.getElementById('f-category').innerHTML = (workingData.categories || [])
           .map(c => `<option value="${FramX.escapeHtml(c.id)}">${FramX.escapeHtml(c.name)}</option>`)
           .join('');
 
-        // Config fields
         function loadConfigInputs() {
           document.getElementById('c-wa').value = workingConfig.whatsappNumber || '';
           document.getElementById('c-wa-display').value = workingConfig.whatsappDisplay || '';
@@ -253,15 +231,14 @@
         }
         loadConfigInputs();
 
-        // Sizes editor helper
         const sizesEditor = document.getElementById('sizes-editor');
         function addSizeRow(label = '', price = '') {
           const row = document.createElement('div');
           row.className = 'size-editor-row';
           row.innerHTML = `
-            <input class="input mono sz-lbl" placeholder="Size (e.g. A4)" value="${FramX.escapeHtml(label)}" required />
+            <input class="input mono sz-lbl" placeholder="Size (A4)" value="${FramX.escapeHtml(label)}" required />
             <input class="input mono sz-prc" type="number" min="0" step="1" placeholder="Price (₹)" value="${FramX.escapeHtml(price)}" required />
-            <button type="button" class="btn btn-outline btn-sm" aria-label="Remove size">✕</button>`;
+            <button type="button" class="btn btn-outline-subtle btn-sm" aria-label="Remove size">✕</button>`;
           row.querySelector('button').addEventListener('click', () => {
             if (sizesEditor.children.length > 1) row.remove();
             else FramX.showToast('Keep at least one size.');
@@ -273,8 +250,7 @@
           document.getElementById('form-title').textContent = 'Add New Product';
           document.getElementById('btn-cancel-edit').style.display = 'none';
           document.getElementById('product-form').reset();
-          const nextNum = workingData.products.length + 1;
-          document.getElementById('f-id').value = `FX${String(nextNum).padStart(3, '0')}`;
+          document.getElementById('f-id').value = `FX${String(workingData.products.length + 1).padStart(3, '0')}`;
           sizesEditor.innerHTML = '';
           addSizeRow('A4', 399);
           addSizeRow('A3', 699);
@@ -284,7 +260,7 @@
         function fillFormForEdit(idx) {
           const p = workingData.products[idx];
           editingIndex = idx;
-          document.getElementById('form-title').textContent = `Edit Product: ${p.id}`;
+          document.getElementById('form-title').textContent = `Edit ${p.id}`;
           document.getElementById('btn-cancel-edit').style.display = 'inline-flex';
           document.getElementById('f-id').value = p.id;
           document.getElementById('f-name').value = p.name;
@@ -298,103 +274,75 @@
           document.getElementById('f-new').checked = Boolean(p.newArrival);
           sizesEditor.innerHTML = '';
           (p.sizes || [{ label: 'A4', price: p.price }]).forEach(s => addSizeRow(s.label, s.price ?? p.price));
-          document.getElementById('editor-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('editor-panel').scrollIntoView({ behavior: 'smooth' });
         }
 
         function renderTable() {
-          const q = document.getElementById('manage-search').value.trim().toLowerCase();
           const tbody = document.getElementById('manage-tbody');
-          const rows = workingData.products
-            .map((p, idx) => ({ p, idx }))
-            .filter(({ p }) => !q || `${p.id} ${p.name} ${p.category}`.toLowerCase().includes(q));
-
-          tbody.innerHTML = rows.map(({ p, idx }) => {
+          tbody.innerHTML = workingData.products.map((p, idx) => {
             const sizeInputs = (p.sizes || []).map((s, sIdx) => `
-              <label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:0.75rem">
+              <label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:0.74rem">
                 <span class="mono muted">${FramX.escapeHtml(s.label)}:</span>
-                <input type="number" min="0" step="1" class="inline-price-input" style="width:74px;padding:4px 6px"
+                <input type="number" min="0" step="1" class="inline-price-input" style="width:68px;padding:4px 6px"
                   data-idx="${idx}" data-sidx="${sIdx}" value="${FramX.escapeHtml(s.price ?? p.price)}" />
               </label>`).join('');
-
             return `
               <tr>
                 <td class="mono">${FramX.escapeHtml(p.id)}</td>
                 <td><strong>${FramX.escapeHtml(p.name)}</strong></td>
                 <td class="small muted">${FramX.escapeHtml(FramX.getCategoryName(p.category))}</td>
-                <td>
-                  <input type="number" min="0" step="1" class="inline-price-input base-price-input"
-                    data-idx="${idx}" value="${FramX.escapeHtml(p.price)}" />
-                </td>
+                <td><input type="number" min="0" step="1" class="inline-price-input base-price-input" data-idx="${idx}" value="${FramX.escapeHtml(p.price)}" /></td>
                 <td>${sizeInputs}</td>
                 <td>
-                  <select class="select stock-select" data-idx="${idx}" style="width:auto;padding:6px 8px;font-size:0.8rem">
+                  <select class="select stock-select" data-idx="${idx}" style="width:auto;padding:5px 8px;font-size:0.78rem">
                     <option value="in_stock" ${(p.stockStatus || 'in_stock') === 'in_stock' ? 'selected' : ''}>In Stock</option>
                     <option value="made_to_order" ${p.stockStatus === 'made_to_order' ? 'selected' : ''}>Made to Order</option>
                     <option value="out_of_stock" ${p.stockStatus === 'out_of_stock' ? 'selected' : ''}>Out of Stock</option>
                   </select>
                 </td>
-                <td style="white-space:nowrap">
-                  <label class="small" style="display:block;cursor:pointer">
-                    <input type="checkbox" class="feat-cb" data-idx="${idx}" ${p.featured ? 'checked' : ''} /> Featured
-                  </label>
-                  <label class="small" style="display:block;cursor:pointer">
-                    <input type="checkbox" class="new-cb" data-idx="${idx}" ${p.newArrival ? 'checked' : ''} /> New
-                  </label>
+                <td style="white-space:nowrap;font-size:0.78rem">
+                  <label style="display:block;cursor:pointer"><input type="checkbox" class="feat-cb" data-idx="${idx}" ${p.featured ? 'checked' : ''} /> Featured</label>
+                  <label style="display:block;cursor:pointer"><input type="checkbox" class="new-cb" data-idx="${idx}" ${p.newArrival ? 'checked' : ''} /> New</label>
                 </td>
                 <td style="white-space:nowrap">
-                  <button class="btn btn-outline btn-sm edit-btn" data-idx="${idx}">Edit</button>
-                  <button class="btn btn-ghost btn-sm del-btn" data-idx="${idx}" style="color:#fca5a5">Delete</button>
+                  <button class="btn btn-outline-subtle btn-sm edit-btn" data-idx="${idx}">Edit</button>
+                  <button class="btn btn-ghost btn-sm del-btn" data-idx="${idx}" style="color:#b91c1c">Delete</button>
                 </td>
               </tr>`;
           }).join('');
 
-          tbody.querySelectorAll('.base-price-input').forEach(inp => {
-            inp.addEventListener('change', () => {
-              workingData.products[Number(inp.dataset.idx)].price = Number(inp.value) || 0;
+          tbody.querySelectorAll('.base-price-input').forEach(inp => inp.addEventListener('change', () => {
+            workingData.products[Number(inp.dataset.idx)].price = Number(inp.value) || 0;
+            markDirty();
+          }));
+          tbody.querySelectorAll('.inline-price-input[data-sidx]').forEach(inp => inp.addEventListener('change', () => {
+            const p = workingData.products[Number(inp.dataset.idx)];
+            const val = Number(inp.value) || 0;
+            p.sizes[Number(inp.dataset.sidx)].price = val;
+            if (Number(inp.dataset.sidx) === 0) p.price = val;
+            markDirty();
+          }));
+          tbody.querySelectorAll('.stock-select').forEach(sel => sel.addEventListener('change', () => {
+            workingData.products[Number(sel.dataset.idx)].stockStatus = sel.value;
+            markDirty();
+          }));
+          tbody.querySelectorAll('.feat-cb').forEach(cb => cb.addEventListener('change', () => {
+            workingData.products[Number(cb.dataset.idx)].featured = cb.checked;
+            markDirty();
+          }));
+          tbody.querySelectorAll('.new-cb').forEach(cb => cb.addEventListener('change', () => {
+            workingData.products[Number(cb.dataset.idx)].newArrival = cb.checked;
+            markDirty();
+          }));
+          tbody.querySelectorAll('.edit-btn').forEach(btn => btn.addEventListener('click', () => fillFormForEdit(Number(btn.dataset.idx))));
+          tbody.querySelectorAll('.del-btn').forEach(btn => btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            if (confirm(`Delete "${workingData.products[idx].name}"?`)) {
+              workingData.products.splice(idx, 1);
               markDirty();
-            });
-          });
-          tbody.querySelectorAll('.inline-price-input[data-sidx]').forEach(inp => {
-            inp.addEventListener('change', () => {
-              const p = workingData.products[Number(inp.dataset.idx)];
-              const val = Number(inp.value) || 0;
-              p.sizes[Number(inp.dataset.sidx)].price = val;
-              if (Number(inp.dataset.sidx) === 0) p.price = val;
-              markDirty();
-            });
-          });
-          tbody.querySelectorAll('.stock-select').forEach(sel => {
-            sel.addEventListener('change', () => {
-              workingData.products[Number(sel.dataset.idx)].stockStatus = sel.value;
-              markDirty();
-            });
-          });
-          tbody.querySelectorAll('.feat-cb').forEach(cb => {
-            cb.addEventListener('change', () => {
-              workingData.products[Number(cb.dataset.idx)].featured = cb.checked;
-              markDirty();
-            });
-          });
-          tbody.querySelectorAll('.new-cb').forEach(cb => {
-            cb.addEventListener('change', () => {
-              workingData.products[Number(cb.dataset.idx)].newArrival = cb.checked;
-              markDirty();
-            });
-          });
-          tbody.querySelectorAll('.edit-btn').forEach(btn => {
-            btn.addEventListener('click', () => fillFormForEdit(Number(btn.dataset.idx)));
-          });
-          tbody.querySelectorAll('.del-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const idx = Number(btn.dataset.idx);
-              const name = workingData.products[idx].name;
-              if (confirm(`Delete "${name}" from your draft catalogue?`)) {
-                workingData.products.splice(idx, 1);
-                markDirty();
-                renderTable();
-              }
-            });
-          });
+              renderTable();
+            }
+          }));
         }
 
         document.getElementById('product-form').addEventListener('submit', e => {
@@ -403,12 +351,7 @@
             label: r.querySelector('.sz-lbl').value.trim(),
             price: Number(r.querySelector('.sz-prc').value) || 0
           })).filter(s => s.label);
-
-          const images = document.getElementById('f-images').value
-            .split('\n')
-            .map(s => s.trim())
-            .filter(Boolean);
-
+          const images = document.getElementById('f-images').value.split('\n').map(s => s.trim()).filter(Boolean);
           const obj = {
             id: document.getElementById('f-id').value.trim(),
             name: document.getElementById('f-name').value.trim(),
@@ -422,17 +365,12 @@
             material: document.getElementById('f-material').value.trim(),
             images: images.length ? images : ['assets/images/hero-banner.jpg']
           };
-
-          if (editingIndex >= 0) {
-            workingData.products[editingIndex] = obj;
-            FramX.showToast(`Updated ${obj.id} in draft!`);
-          } else {
-            workingData.products.push(obj);
-            FramX.showToast(`Added ${obj.id} to draft!`);
-          }
+          if (editingIndex >= 0) workingData.products[editingIndex] = obj;
+          else workingData.products.push(obj);
           markDirty();
           renderTable();
           resetForm();
+          FramX.showToast(`Saved ${obj.id} to draft!`);
         });
 
         document.getElementById('btn-add-size').addEventListener('click', () => addSizeRow('', ''));
@@ -441,14 +379,13 @@
           resetForm();
           document.getElementById('editor-panel').scrollIntoView({ behavior: 'smooth' });
         });
-        document.getElementById('manage-search').addEventListener('input', renderTable);
         document.getElementById('btn-download-products').addEventListener('click', () => downloadJson('products.json', workingData));
         document.getElementById('btn-copy-products').addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(JSON.stringify(workingData, null, 2));
-            FramX.showToast('products.json copied to clipboard!');
+            FramX.showToast('Copied products.json!');
           } catch {
-            FramX.showToast('Could not copy automatically — use Download.');
+            FramX.showToast('Use Download instead.');
           }
         });
         document.getElementById('btn-download-config').addEventListener('click', () => {
@@ -456,12 +393,12 @@
           downloadJson('config.json', workingConfig);
         });
         document.getElementById('btn-reset-live').addEventListener('click', () => {
-          if (confirm('Discard unsaved local edits and reload live data/products.json?')) {
+          if (confirm('Discard local changes and reload live products.json?')) {
             workingData = structuredClone(data);
             markClean();
             renderTable();
             resetForm();
-            FramX.showToast('Reloaded live products.json');
+            FramX.showToast('Reloaded live JSON.');
           }
         });
 

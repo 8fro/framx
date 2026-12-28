@@ -11,58 +11,55 @@
 <body>
   <header id="site-header"></header>
 
-  <main class="container">
+  <main>
     <section class="page-hero no-print">
-      <div class="eyebrow">Offline + Online Bridge</div>
-      <h1>FramX Printable <span class="text-accent">QR Studio</span></h1>
-      <p>Generate a real, scannable QR code linked to your FramX website. Print it on your shop banner, stall display, visiting cards, and product packaging.</p>
+      <div class="container">
+        <span class="eyebrow">Offline + Online</span>
+        <h1>QR Code Studio</h1>
+        <p>Print your scannable FramX QR code on shop banners, stall displays, visiting cards, and packaging.</p>
+      </div>
     </section>
 
     <section class="section">
-      <div class="two-col" style="align-items:start">
-        <div class="panel no-print" style="display:grid;gap:16px">
-          <h2>Customize QR Poster</h2>
+      <div class="container two-col" style="align-items:start">
+        <div class="panel panel-soft no-print" style="display:grid;gap:18px">
+          <h3>Customize Poster</h3>
           <div class="form-field">
             <label for="qr-url">Target Website URL</label>
             <input id="qr-url" class="input mono" placeholder="https://8fro.github.io/framx/" />
-            <span class="small muted">Once deployed on GitHub Pages, paste your live URL here or save it in <code>data/config.json</code>.</span>
           </div>
           <div class="form-field">
             <label for="qr-preset">Print Placement Label</label>
             <select id="qr-preset" class="select">
-              <option value="Scan to Browse & Order on WhatsApp">Shop Banner / Stall Display</option>
+              <option value="Scan to Browse &amp; Order on WhatsApp">Shop Banner / Stall Display</option>
               <option value="Scan for Full Photo Frame Catalogue">Visiting Card</option>
               <option value="Love your frame? Scan to order more!">Product Packaging Sticker</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="qr-sub">Optional Helper Text</label>
-            <input id="qr-sub" class="input" value="Photo Frames • 3D Art • LED Frames • Custom Gifts" />
+            <label for="qr-sub">Subtitle</label>
+            <input id="qr-sub" class="input" value="Photo Frames • 3D Art • LED Frames • Custom Decor" />
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
-            <button class="btn btn-primary" id="btn-download-card">↓ Download Branded Card (PNG)</button>
-            <button class="btn btn-outline" id="btn-download-raw">↓ QR Only (PNG)</button>
-            <button class="btn btn-outline" id="btn-print">Print Card</button>
+            <button class="btn btn-dark" id="btn-download-card">Download Branded Card</button>
+            <button class="btn btn-outline" id="btn-download-raw">QR Only (PNG)</button>
+            <button class="btn btn-outline-subtle" id="btn-print">Print</button>
           </div>
-          <div class="notice-box small">
-            <strong>Pro Tip:</strong> This QR code is generated 100% locally in your browser — no external paid QR services and it never expires!
-          </div>
+          <p class="small muted">Generated locally in your browser — free forever, never expires.</p>
         </div>
 
         <div style="display:flex;justify-content:center">
           <div class="qr-card" id="qr-card-preview" style="max-width:360px;width:100%">
-            <div style="display:flex;align-items:center;gap:10px">
-              <img src="assets/logo.jpg" alt="FramX logo" class="brand-mark" style="width:52px;height:52px" />
-              <div style="text-align:left;line-height:1.05">
-                <div style="font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:0.04em">FRAM<span class="text-accent">X</span></div>
-                <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em">Make Your Walls Speak.</div>
-              </div>
+            <img src="assets/logo.jpg" alt="FramX logo" class="brand-mark" style="width:62px;height:62px;border-color:rgba(255,255,255,0.3)" />
+            <div>
+              <div style="font-family:var(--font-display);font-size:1.3rem;letter-spacing:0.2em;text-transform:uppercase">FRAMX</div>
+              <div style="font-size:0.68rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.18em;margin-top:2px">Make Your Walls Speak.</div>
             </div>
             <div class="qr-frame" id="qr-canvas-wrap"></div>
             <div>
-              <div id="qr-label-preview" style="font-weight:600;font-size:0.95rem;color:#fff">Scan to Browse & Order on WhatsApp</div>
-              <div id="qr-sub-preview" class="small muted" style="margin-top:4px">Photo Frames • 3D Art • LED Frames • Custom Gifts</div>
-              <div id="qr-url-preview" class="mono small" style="color:var(--accent-bright);margin-top:10px;word-break:break-all"></div>
+              <div id="qr-label-preview" style="font-family:var(--font-display);font-size:0.86rem;letter-spacing:0.08em;text-transform:uppercase;color:#fff">Scan to Browse &amp; Order on WhatsApp</div>
+              <div id="qr-sub-preview" style="font-size:0.78rem;color:rgba(255,255,255,0.62);margin-top:6px">Photo Frames • 3D Art • LED Frames • Custom Decor</div>
+              <div id="qr-url-preview" class="mono" style="font-size:0.72rem;color:#60a5fa;margin-top:10px;word-break:break-all"></div>
             </div>
           </div>
         </div>
@@ -84,14 +81,13 @@
         const wrap = document.getElementById('qr-canvas-wrap');
 
         urlInput.value = config.websiteUrl || window.location.origin;
-
         let currentCanvas = null;
 
         function renderQR() {
           const url = urlInput.value.trim() || 'https://8fro.github.io/framx/';
           wrap.innerHTML = '';
           try {
-            currentCanvas = FramXQR.createCanvas(url, { size: 240, margin: 2 });
+            currentCanvas = FramXQR.createCanvas(url, { size: 232, margin: 2 });
             wrap.appendChild(currentCanvas);
           } catch (e) {
             wrap.innerHTML = `<p style="color:#000;padding:20px;max-width:220px;font-size:0.85rem">${FramX.escapeHtml(e.message)}</p>`;
@@ -125,18 +121,16 @@
           out.height = H;
           const ctx = out.getContext('2d');
 
-          // Load circular FramX logo and render crisp printable poster
           const finishPoster = (logoImg) => {
-            // Black background + electric blue border
-            ctx.fillStyle = '#000000';
+            ctx.fillStyle = '#0A0A0A';
             ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = '#168CFF';
-            ctx.lineWidth = 10;
-            ctx.strokeRect(24, 24, W - 48, H - 48);
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(28, 28, W - 56, H - 56);
 
             if (logoImg) {
-              const r = 72;
-              const cx = W / 2, cy = 112;
+              const r = 74;
+              const cx = W / 2, cy = 122;
               ctx.save();
               ctx.beginPath();
               ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -146,36 +140,31 @@
               ctx.restore();
             }
 
-            // Header title
             ctx.textAlign = 'center';
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 50px "Space Grotesk", Arial, sans-serif';
-            ctx.fillText('FRAMX', W / 2, 232);
-            ctx.fillStyle = '#168CFF';
-            ctx.font = '600 22px "Inter", Arial, sans-serif';
-            ctx.fillText('MAKE YOUR WALLS SPEAK.', W / 2, 266);
+            ctx.font = '500 46px Jost, Arial, sans-serif';
+            ctx.fillText('FRAMX', W / 2, 242);
+            ctx.fillStyle = 'rgba(255,255,255,0.62)';
+            ctx.font = '400 20px Jost, Arial, sans-serif';
+            ctx.fillText('MAKE YOUR WALLS SPEAK.', W / 2, 276);
 
-            // White QR container
-            const qrSize = 510;
+            const qrSize = 500;
             const qrPad = 28;
             const boxX = (W - (qrSize + qrPad * 2)) / 2;
-            const boxY = 300;
+            const boxY = 312;
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(boxX, boxY, qrSize + qrPad * 2, qrSize + qrPad * 2);
+            ctx.drawImage(FramXQR.createCanvas(url, { size: qrSize, margin: 2 }), boxX + qrPad, boxY + qrPad);
 
-            const hiQr = FramXQR.createCanvas(url, { size: qrSize, margin: 2 });
-            ctx.drawImage(hiQr, boxX + qrPad, boxY + qrPad);
-
-            // Labels
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 34px "Inter", Arial, sans-serif';
-            ctx.fillText(presetSel.value, W / 2, 938);
-            ctx.fillStyle = '#A6B1C2';
-            ctx.font = '500 24px "Inter", Arial, sans-serif';
-            ctx.fillText(subInput.value.trim(), W / 2, 984);
-            ctx.fillStyle = '#45A4FF';
-            ctx.font = '500 22px monospace';
-            ctx.fillText(url.length > 52 ? url.slice(0, 52) + '…' : url, W / 2, 1040);
+            ctx.font = '500 28px Jost, Arial, sans-serif';
+            ctx.fillText(presetSel.value.toUpperCase(), W / 2, 938);
+            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            ctx.font = '400 22px Manrope, Arial, sans-serif';
+            ctx.fillText(subInput.value.trim(), W / 2, 982);
+            ctx.fillStyle = '#60A5FA';
+            ctx.font = '400 20px monospace';
+            ctx.fillText(url.length > 52 ? url.slice(0, 52) + '…' : url, W / 2, 1036);
 
             const a = document.createElement('a');
             a.download = 'framx-qr-poster.png';

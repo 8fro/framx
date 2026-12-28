@@ -14,68 +14,55 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">Get In Touch</div>
-        <h1>Contact <span class="text-accent">FramX</span></h1>
-        <p>Questions about sizing, bulk orders, custom photo frames, or delivery confirmation? Message us directly on WhatsApp for the fastest response.</p>
+        <span class="eyebrow">Get In Touch</span>
+        <h1>Contact FramX</h1>
+        <p>Questions about sizes, custom photo frames, or delivery confirmation? Reach us directly on WhatsApp or Instagram.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container two-col" style="align-items:start">
-        <div style="display:grid;gap:14px">
+        <div>
           <div class="contact-item">
-            <div class="feature-icon" style="background:rgba(37,211,102,0.14);border-color:rgba(37,211,102,0.35);color:var(--whatsapp);margin:0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.7 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42Z"/></svg>
-            </div>
-            <div>
-              <h3>WhatsApp Orders</h3>
-              <p class="muted mono small" id="contact-wa-num">+91 80546 08268</p>
-              <a id="contact-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="margin-top:10px">Start WhatsApp Chat</a>
+            <div style="flex:1">
+              <span class="eyebrow">WhatsApp Orders</span>
+              <h3 class="mono" style="text-transform:none;letter-spacing:0.02em" id="contact-wa-num">+91 80546 08268</h3>
+              <p class="muted small" style="margin-top:6px">Fastest way to check stock, custom framing, and delivery time.</p>
+              <a id="contact-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-dark btn-sm" style="margin-top:14px">Message on WhatsApp</a>
             </div>
           </div>
 
           <div class="contact-item">
-            <div class="feature-icon" style="margin:0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            </div>
-            <div>
-              <h3>Instagram</h3>
-              <p class="muted small" id="contact-ig-handle">@theframX</p>
-              <a id="contact-ig-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:10px">Follow on Instagram</a>
+            <div style="flex:1">
+              <span class="eyebrow">Instagram</span>
+              <h3 style="text-transform:none;letter-spacing:0.02em" id="contact-ig-handle">@theframX</h3>
+              <p class="muted small" style="margin-top:6px">Latest drops, wall setups, and custom frame showcases.</p>
+              <a id="contact-ig-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:14px">Follow @theframX</a>
             </div>
           </div>
 
           <div class="contact-item">
-            <div class="feature-icon" style="margin:0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <div>
-              <h3>Working Hours</h3>
-              <p class="muted small" id="contact-hours">Mon – Sun: 10:00 AM – 9:00 PM</p>
+            <div style="flex:1">
+              <span class="eyebrow">Working Hours</span>
+              <p id="contact-hours" style="font-size:1rem;font-weight:500">Mon – Sun: 10:00 AM – 9:00 PM</p>
             </div>
           </div>
 
-          <div class="notice-box" id="contact-delivery-note">
-            Delivery date, time, stock availability, and final order price are manually confirmed on WhatsApp.
+          <div class="notice-box" id="contact-delivery-note" style="margin-top:24px">
+            Delivery time, availability, customer location, and final order price are confirmed manually on WhatsApp.
           </div>
         </div>
 
-        <div class="panel panel-accent" style="text-align:center">
-          <div class="eyebrow">Instant Catalogue Access</div>
-          <h2>Scan FramX QR Code</h2>
-          <p class="muted small" style="margin:8px auto 22px;max-width:380px">
-            Share this QR code on your shop banner, stall display, visiting cards, or packaging boxes so customers open the catalogue straight on their phones.
-          </p>
-          <div class="qr-card" style="margin-inline:auto">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center">
+          <div class="qr-card" style="width:100%;max-width:340px">
+            <img src="assets/logo.jpg" alt="FramX Logo" class="brand-mark" style="width:58px;height:58px;border-color:rgba(255,255,255,0.3)" />
             <div class="qr-frame" id="contact-qr"></div>
             <div>
-              <div style="font-family:var(--font-display);font-weight:700;font-size:1.15rem">FRAM<span class="text-accent">X</span></div>
-              <div class="small muted">Scan to Browse & Order on WhatsApp</div>
+              <div style="font-family:var(--font-display);font-size:1rem;letter-spacing:0.18em;text-transform:uppercase">Scan To Browse</div>
+              <div style="font-size:0.78rem;color:rgba(255,255,255,0.62);margin-top:4px">FramX Online Catalogue</div>
             </div>
           </div>
-          <div style="margin-top:20px">
-            <a href="qr.html" class="btn btn-primary">Open Printable QR Studio →</a>
-          </div>
+          <a href="qr.html" class="btn btn-outline" style="margin-top:20px">Open Printable QR Studio →</a>
         </div>
       </div>
     </section>
@@ -100,7 +87,7 @@
         const url = config.websiteUrl || window.location.origin;
         const qrContainer = document.getElementById('contact-qr');
         if (window.FramXQR) {
-          qrContainer.appendChild(FramXQR.createCanvas(url, { size: 196, margin: 2 }));
+          qrContainer.appendChild(FramXQR.createCanvas(url, { size: 200, margin: 2 }));
         }
       } catch (err) {
         console.error(err);
