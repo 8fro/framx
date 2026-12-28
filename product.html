@@ -3,160 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catalog — FramX</title>
-  <meta name="description" content="Browse all FramX photo frames, LED frames, cricket, car, bike, anime, motivational, custom frames, and 3D wall art." />
+  <title>Product Details — FramX</title>
+  <meta name="description" content="Inspect FramX photo frame details, available sizes, pricing, and order directly on WhatsApp." />
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header id="site-header"></header>
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">FramX</span>
-        <h1>Products</h1>
-        <p>Filter by category, search by name or ID, and order directly via WhatsApp.</p>
-      </div>
-    </section>
+  <main class="container">
+    <nav class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="shop.html">Catalog</a> <span>/</span> <span>Product</span>
+    </nav>
 
-    <section class="section-tight" style="padding-bottom:88px">
-      <div class="container">
-        <div class="filter-row" id="category-filters" role="tablist" aria-label="Category filters"></div>
+    <div id="product-detail-root"></div>
 
-        <div class="toolbar">
-          <div class="search-wrap">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-            <input type="search" id="search-input" class="input" placeholder="Search frames or ID (FX001)..." />
-          </div>
-          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-            <span class="small muted" id="results-count">Loading...</span>
-            <select id="stock-filter" class="select" style="width:auto;min-width:140px;border-radius:var(--radius-pill);padding:9px 14px;font-size:0.82rem" aria-label="Filter by availability">
-              <option value="all">All Status</option>
-              <option value="in_stock">In Stock</option>
-              <option value="made_to_order">Made to Order</option>
-              <option value="out_of_stock">Out of Stock</option>
-            </select>
-            <select id="sort-select" class="select" style="width:auto;min-width:155px;border-radius:var(--radius-pill);padding:9px 14px;font-size:0.82rem" aria-label="Sort products">
-              <option value="featured">Sort: Featured</option>
-              <option value="newest">Sort: New Arrivals</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="name_asc">Name: A to Z</option>
-            </select>
-          </div>
+    <section class="section-tight" id="related-section" style="display:none;border-top:1px solid var(--border);margin-top:24px;padding-bottom:84px">
+      <div class="section-head">
+        <div>
+          <h2>You May Also Like</h2>
         </div>
-
-        <div class="products-grid" id="catalog-grid"></div>
-
-        <div class="notice-box" id="shop-delivery-note" style="margin-top:52px">
-          Delivery time, availability, customer location, and final order price are confirmed manually on WhatsApp after you send your order request.
-        </div>
+        <a href="shop.html" class="link-underline">View All</a>
       </div>
+      <div class="products-grid" id="related-grid"></div>
     </section>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed product image">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close zoom view">×</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
 
   <footer id="site-footer"></footer>
 
   <script src="js/app.js"></script>
   <script>
     (async () => {
+      const root = document.getElementById('product-detail-root');
       try {
         const { config, data } = await FramX.init('shop');
-        if (config.deliveryNote) {
-          document.getElementById('shop-delivery-note').textContent = config.deliveryNote;
-        }
-
         const params = new URLSearchParams(window.location.search);
-        let activeCategory = params.get('category') || 'all';
-        const initialSort = params.get('sort');
-        const sortSelect = document.getElementById('sort-select');
-        const stockFilter = document.getElementById('stock-filter');
-        const searchInput = document.getElementById('search-input');
-        if (initialSort && [...sortSelect.options].some(o => o.value === initialSort)) {
-          sortSelect.value = initialSort;
-        }
-
-        const categories = data.categories || [];
+        const id = params.get('id');
         const products = data.products || [];
+        const product = products.find(p => p.id.toLowerCase() === String(id || '').toLowerCase());
 
-        const filterEl = document.getElementById('category-filters');
-        function renderChips() {
-          const allChips = [{ id: 'all', name: 'All' }, ...categories];
-          filterEl.innerHTML = allChips.map(c => `
-            <button class="chip ${activeCategory === c.id ? 'active' : ''}" data-cat="${FramX.escapeHtml(c.id)}">
-              ${FramX.escapeHtml(c.name)}
-            </button>`).join('');
-          filterEl.querySelectorAll('.chip').forEach(btn => {
-            btn.addEventListener('click', () => {
-              activeCategory = btn.dataset.cat;
-              const url = new URL(window.location);
-              if (activeCategory === 'all') url.searchParams.delete('category');
-              else url.searchParams.set('category', activeCategory);
-              history.replaceState({}, '', url);
-              renderChips();
-              renderProducts();
-            });
-          });
+        if (!product) {
+          root.innerHTML = `
+            <div class="empty-state" style="margin:40px 0">
+              <h2>Product not found</h2>
+              <p class="muted small" style="margin-top:8px">This frame ID may have been updated or removed.</p>
+              <a href="shop.html" class="btn btn-dark" style="margin-top:18px">Back to Catalog</a>
+            </div>`;
+          return;
         }
 
-        function renderProducts() {
-          const q = searchInput.value.trim().toLowerCase();
-          const stockMode = stockFilter.value;
-          const sortMode = sortSelect.value;
+        document.title = `${product.name} (${product.id}) — FramX`;
+        const catName = FramX.getCategoryName(product.category);
+        const stock = FramX.getStockMeta(product.stockStatus);
+        const images = (product.images && product.images.length)
+          ? product.images.map(FramX.resolveImageUrl)
+          : ['assets/images/hero-banner.jpg'];
+        const sizes = (product.sizes && product.sizes.length)
+          ? product.sizes
+          : [{ label: 'Standard', price: product.price }];
 
-          let list = products.filter(p => {
-            if (activeCategory !== 'all' && p.category !== activeCategory) return false;
-            if (stockMode !== 'all' && (p.stockStatus || 'in_stock') !== stockMode) return false;
-            if (q) {
-              const hay = `${p.id} ${p.name} ${p.description} ${FramX.getCategoryName(p.category)}`.toLowerCase();
-              if (!hay.includes(q)) return false;
+        let selectedIdx = 0;
+        let quantity = 1;
+
+        document.getElementById('breadcrumb').innerHTML = `
+          <a href="index.html">Home</a> <span>/</span>
+          <a href="shop.html">Catalog</a> <span>/</span>
+          <a href="shop.html?category=${encodeURIComponent(product.category)}">${FramX.escapeHtml(catName)}</a> <span>/</span>
+          <span style="color:var(--ink)">${FramX.escapeHtml(product.id)}</span>`;
+
+        root.innerHTML = `
+          <div class="detail-grid">
+            <div>
+              <div class="gallery-main" id="gallery-main">
+                <img id="main-image" src="${FramX.escapeHtml(images[0])}" alt="${FramX.escapeHtml(product.name)}" />
+                <span class="zoom-hint">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                  Zoom
+                </span>
+              </div>
+              ${images.length > 1 ? `
+              <div class="gallery-thumbs" id="gallery-thumbs">
+                ${images.map((src, i) => `
+                  <button class="thumb ${i === 0 ? 'active' : ''}" data-idx="${i}" aria-label="View image ${i + 1}">
+                    <img src="${FramX.escapeHtml(src)}" alt="${FramX.escapeHtml(product.name)} thumbnail ${i + 1}" />
+                  </button>`).join('')}
+              </div>` : ''}
+            </div>
+
+            <div class="detail-info">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px">
+                  <span class="eyebrow" style="margin:0">FRAMX • ${FramX.escapeHtml(product.id)}</span>
+                  <span class="stock-text ${stock.cls}">${stock.label}</span>
+                </div>
+                <h1 style="font-size:clamp(1.7rem,2.8vw,2.4rem)">${FramX.escapeHtml(product.name)}</h1>
+              </div>
+
+              <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+                <span class="detail-price" id="display-price"></span>
+                <span class="muted small" id="display-total"></span>
+              </div>
+
+              <p class="small muted" style="margin-top:-10px">Delivery time &amp; final price confirmed manually on WhatsApp.</p>
+
+              <div>
+                <div class="eyebrow" style="margin-bottom:10px">Select Size</div>
+                <div class="size-grid" id="size-grid">
+                  ${sizes.map((s, i) => `
+                    <button class="size-option ${i === 0 ? 'active' : ''}" data-idx="${i}">
+                      <span class="sz-label">${FramX.escapeHtml(s.label)}</span>
+                      <span class="sz-price">${FramX.formatPrice(s.price ?? product.price)}</span>
+                    </button>`).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="eyebrow" style="margin-bottom:10px">Quantity</div>
+                <div class="qty-control">
+                  <button class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val" id="qty-val">1</span>
+                  <button class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:10px;margin-top:4px">
+                <a id="wa-order-btn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg btn-block">
+                  ${FramX.WA_ICON} <span>${stock.available ? 'Order on WhatsApp' : 'Check Restock on WhatsApp'}</span>
+                </a>
+                <button id="copy-msg-btn" class="btn btn-outline-subtle btn-block" type="button">Copy Order Message</button>
+              </div>
+
+              <div class="detail-accordion">
+                <details open>
+                  <summary>Description &amp; Details</summary>
+                  <div class="acc-body">
+                    <p>${FramX.escapeHtml(product.description || '')}</p>
+                    ${product.material ? `<p style="margin-top:10px"><strong>Material:</strong> ${FramX.escapeHtml(product.material)}</p>` : ''}
+                    <p style="margin-top:6px"><strong>Category:</strong> ${FramX.escapeHtml(catName)}</p>
+                  </div>
+                </details>
+                <details>
+                  <summary>WhatsApp Message Preview</summary>
+                  <div class="acc-body">
+                    <div class="wa-preview" id="wa-preview"></div>
+                  </div>
+                </details>
+                <details>
+                  <summary>Delivery &amp; Confirmation</summary>
+                  <div class="acc-body">
+                    ${FramX.escapeHtml(config.deliveryNote || 'Delivery time is confirmed through WhatsApp after checking product availability, location, and final order price.')}
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>`;
+
+        const mainImg = document.getElementById('main-image');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        document.querySelectorAll('#gallery-thumbs .thumb').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#gallery-thumbs .thumb').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            mainImg.src = images[Number(btn.dataset.idx)];
+          });
+        });
+
+        document.getElementById('gallery-main').addEventListener('click', () => {
+          lightboxImg.src = mainImg.src;
+          lightboxImg.alt = product.name;
+          lightbox.classList.add('open');
+        });
+        document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
+        lightbox.addEventListener('click', e => {
+          if (e.target === lightbox) lightbox.classList.remove('open');
+        });
+
+        function updateOrderState() {
+          const sz = sizes[selectedIdx];
+          const unitPrice = Number(sz.price ?? product.price);
+          document.getElementById('display-price').textContent = FramX.formatPrice(unitPrice);
+          document.getElementById('display-total').textContent = quantity > 1
+            ? `Total for ${quantity}: ${FramX.formatPrice(unitPrice * quantity)}`
+            : `Size: ${sz.label}`;
+          document.getElementById('qty-val').textContent = quantity;
+
+          const msg = stock.available
+            ? FramX.buildWhatsAppOrderMessage({ product, sizeLabel: sz.label, unitPrice, quantity })
+            : `FRAMX RESTOCK INQUIRY\nHello FramX! Is this product back in stock?\nProduct: ${product.name}\nProduct ID: ${product.id}\nSize: ${sz.label}\nPrice: ${FramX.formatPrice(unitPrice)}\nPlease let me know availability and delivery time.\nThank you!`;
+
+          document.getElementById('wa-preview').textContent = msg;
+          document.getElementById('wa-order-btn').href = FramX.buildWhatsAppUrl(msg);
+          document.getElementById('copy-msg-btn').onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(msg);
+              FramX.showToast('Order message copied!');
+            } catch {
+              FramX.showToast('Open WhatsApp preview to copy text.');
             }
-            return true;
-          });
-
-          if (sortMode === 'featured') {
-            list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
-          } else if (sortMode === 'newest') {
-            list.sort((a, b) => Number(Boolean(b.newArrival)) - Number(Boolean(a.newArrival)));
-          } else if (sortMode === 'price_asc') {
-            list.sort((a, b) => FramX.getMinPrice(a) - FramX.getMinPrice(b));
-          } else if (sortMode === 'price_desc') {
-            list.sort((a, b) => FramX.getMinPrice(b) - FramX.getMinPrice(a));
-          } else if (sortMode === 'name_asc') {
-            list.sort((a, b) => a.name.localeCompare(b.name));
-          }
-
-          document.getElementById('results-count').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
-          const grid = document.getElementById('catalog-grid');
-          if (!list.length) {
-            grid.innerHTML = `
-              <div class="empty-state" style="grid-column:1/-1">
-                <h3>No matching frames found</h3>
-                <p class="muted small" style="margin-top:8px">Try another search or switch back to All.</p>
-                <button class="btn btn-dark btn-sm" style="margin-top:16px" id="reset-filters-btn">Reset Filters</button>
-              </div>`;
-            document.getElementById('reset-filters-btn').addEventListener('click', () => {
-              activeCategory = 'all';
-              searchInput.value = '';
-              stockFilter.value = 'all';
-              sortSelect.value = 'featured';
-              renderChips();
-              renderProducts();
-            });
-            return;
-          }
-          grid.innerHTML = list.map(p => FramX.renderProductCard(p, { showButton: false, showNew: true })).join('');
+          };
         }
 
-        searchInput.addEventListener('input', renderProducts);
-        stockFilter.addEventListener('change', renderProducts);
-        sortSelect.addEventListener('change', renderProducts);
+        document.querySelectorAll('#size-grid .size-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#size-grid .size-option').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedIdx = Number(btn.dataset.idx);
+            updateOrderState();
+          });
+        });
+        document.getElementById('qty-minus').addEventListener('click', () => {
+          if (quantity > 1) { quantity--; updateOrderState(); }
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+          if (quantity < 99) { quantity++; updateOrderState(); }
+        });
 
-        renderChips();
-        renderProducts();
+        updateOrderState();
+
+        const related = products
+          .filter(p => p.id !== product.id && p.category === product.category)
+          .concat(products.filter(p => p.id !== product.id && p.category !== product.category))
+          .slice(0, 4);
+        if (related.length) {
+          document.getElementById('related-section').style.display = 'block';
+          document.getElementById('related-grid').innerHTML = related
+            .map(p => FramX.renderProductCard(p, { showButton: false })).join('');
+        }
       } catch (err) {
-        FramX.showLoadError('catalog-grid', err);
+        FramX.showLoadError('product-detail-root', err);
       }
     })();
   </script>
