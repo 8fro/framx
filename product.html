@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — FramX</title>
+  <meta name="description" content="Inspect FramX photo frame details, available sizes, pricing, and order directly on WhatsApp." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <nav class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Product</span>
+    </nav>
+
+    <div id="product-detail-root"></div>
+
+    <section class="section-tight" id="related-section" style="display:none;border-top:1px solid var(--border);margin-top:24px">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">You Might Also Like</div>
+          <h2>Related Frames</h2>
+        </div>
+        <a href="shop.html" class="btn btn-outline btn-sm">View All</a>
+      </div>
+      <div class="products-grid" id="related-grid"></div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed product image">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close zoom view">×</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (async () => {
+      const root = document.getElementById('product-detail-root');
+      try {
+        const { config, data } = await FramX.init('shop');
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const products = data.products || [];
+        const product = products.find(p => p.id.toLowerCase() === String(id || '').toLowerCase());
+
+        if (!product) {
+          root.innerHTML = `
+            <div class="empty-state" style="margin:40px 0">
+              <h2>Product not found</h2>
+              <p class="muted small" style="margin-top:8px">The requested frame ID does not exist or may have been updated.</p>
+              <a href="shop.html" class="btn btn-primary" style="margin-top:18px">Back to Shop</a>
+            </div>`;
+          return;
+        }
+
+        document.title = `${product.name} (${product.id}) — FramX`;
+        const catName = FramX.getCategoryName(product.category);
+        const stock = FramX.getStockMeta(product.stockStatus);
+        const images = (product.images && product.images.length)
+          ? product.images.map(FramX.resolveImageUrl)
+          : ['assets/images/hero-banner.jpg'];
+        const sizes = (product.sizes && product.sizes.length)
+          ? product.sizes
+          : [{ label: 'Standard', price: product.price }];
+
+        let selectedIdx = 0;
+        let quantity = 1;
+
+        document.getElementById('breadcrumb').innerHTML = `
+          <a href="index.html">Home</a> <span>/</span>
+          <a href="shop.html">Shop</a> <span>/</span>
+          <a href="shop.html?category=${encodeURIComponent(product.category)}">${FramX.escapeHtml(catName)}</a> <span>/</span>
+          <span style="color:var(--text)">${FramX.escapeHtml(product.id)}</span>`;
+
+        root.innerHTML = `
+          <div class="detail-grid">
+            <div>
+              <div class="gallery-main" id="gallery-main">
+                <img id="main-image" src="${FramX.escapeHtml(images[0])}" alt="${FramX.escapeHtml(product.name)}" />
+                <span class="zoom-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                  Click to Zoom
+                </span>
+              </div>
+              <div class="gallery-thumbs" id="gallery-thumbs">
+                ${images.map((src, i) => `
+                  <button class="thumb ${i === 0 ? 'active' : ''}" data-idx="${i}" aria-label="View image ${i + 1}">
+                    <img src="${FramX.escapeHtml(src)}" alt="${FramX.escapeHtml(product.name)} thumbnail ${i + 1}" />
+                  </button>`).join('')}
+              </div>
+            </div>
+
+            <div class="detail-info">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                  <span class="badge badge-id">ID: ${FramX.escapeHtml(product.id)}</span>
+                  <span class="badge ${stock.cls}">${stock.label}</span>
+                  ${product.newArrival ? '<span class="badge badge-new">NEW ARRIVAL</span>' : ''}
+                </div>
+                <h1 style="font-size:clamp(1.9rem,3.4vw,2.7rem)">${FramX.escapeHtml(product.name)}</h1>
+                <p class="muted small" style="margin-top:6px">Category: <a href="shop.html?category=${encodeURIComponent(product.category)}" style="color:var(--accent-bright)">${FramX.escapeHtml(catName)}</a></p>
+              </div>
+
+              <div class="detail-price-box">
+                <span class="detail-price" id="display-price"></span>
+                <span class="muted small" id="display-total"></span>
+              </div>
+
+              <p class="muted">${FramX.escapeHtml(product.description || '')}</p>
+              ${product.material ? `<p class="small"><strong style="color:#fff">Build & Finish:</strong> <span class="muted">${FramX.escapeHtml(product.material)}</span></p>` : ''}
+
+              <div>
+                <div class="small" style="font-weight:600;margin-bottom:8px">Select Size</div>
+                <div class="size-grid" id="size-grid">
+                  ${sizes.map((s, i) => `
+                    <button class="size-option ${i === 0 ? 'active' : ''}" data-idx="${i}">
+                      <span class="sz-label">${FramX.escapeHtml(s.label)}</span>
+                      <span class="sz-price">${FramX.formatPrice(s.price ?? product.price)}</span>
+                    </button>`).join('')}
+                </div>
+              </div>
+
+              <div class="qty-row">
+                <div>
+                  <div class="small" style="font-weight:600;margin-bottom:6px">Quantity</div>
+                  <div class="qty-control">
+                    <button class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+                    <span class="qty-val" id="qty-val">1</span>
+                    <button class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:200px">
+                  <div class="small muted" style="margin-bottom:6px">Order directly on WhatsApp</div>
+                  <a id="wa-order-btn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg btn-block">
+                    ${FramX.WA_ICON} <span id="wa-btn-label">${stock.available ? 'Order on WhatsApp' : 'Check Restock on WhatsApp'}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                  <span class="small muted">Pre-filled WhatsApp message preview</span>
+                  <button class="btn-ghost small" id="copy-msg-btn" style="padding:4px 8px">Copy text</button>
+                </div>
+                <div class="wa-preview" id="wa-preview"></div>
+              </div>
+
+              <div class="notice-box">
+                <strong style="color:#fff">Manual Confirmation & Delivery:</strong>
+                ${FramX.escapeHtml(config.deliveryNote || 'Delivery time is confirmed through WhatsApp after checking availability, location, and final price.')}
+              </div>
+            </div>
+          </div>`;
+
+        const mainImg = document.getElementById('main-image');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        document.querySelectorAll('#gallery-thumbs .thumb').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#gallery-thumbs .thumb').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            mainImg.src = images[Number(btn.dataset.idx)];
+          });
+        });
+
+        document.getElementById('gallery-main').addEventListener('click', () => {
+          lightboxImg.src = mainImg.src;
+          lightboxImg.alt = product.name;
+          lightbox.classList.add('open');
+        });
+        document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
+        lightbox.addEventListener('click', e => {
+          if (e.target === lightbox) lightbox.classList.remove('open');
+        });
+
+        function updateOrderState() {
+          const sz = sizes[selectedIdx];
+          const unitPrice = Number(sz.price ?? product.price);
+          document.getElementById('display-price').textContent = FramX.formatPrice(unitPrice);
+          document.getElementById('display-total').textContent = quantity > 1
+            ? `Total for ${quantity}: ${FramX.formatPrice(unitPrice * quantity)}`
+            : `Size: ${sz.label}`;
+          document.getElementById('qty-val').textContent = quantity;
+
+          const msg = stock.available
+            ? FramX.buildWhatsAppOrderMessage({ product, sizeLabel: sz.label, unitPrice, quantity })
+            : `FRAMX RESTOCK INQUIRY\nHello FramX! Is this product back in stock?\nProduct: ${product.name}\nProduct ID: ${product.id}\nSize: ${sz.label}\nPrice: ${FramX.formatPrice(unitPrice)}\nPlease let me know availability and delivery time.\nThank you!`;
+
+          document.getElementById('wa-preview').textContent = msg;
+          document.getElementById('wa-order-btn').href = FramX.buildWhatsAppUrl(msg);
+          document.getElementById('copy-msg-btn').onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(msg);
+              FramX.showToast('Order message copied!');
+            } catch {
+              FramX.showToast('Select & copy the preview text.');
+            }
+          };
+        }
+
+        document.querySelectorAll('#size-grid .size-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#size-grid .size-option').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedIdx = Number(btn.dataset.idx);
+            updateOrderState();
+          });
+        });
+        document.getElementById('qty-minus').addEventListener('click', () => {
+          if (quantity > 1) { quantity--; updateOrderState(); }
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+          if (quantity < 99) { quantity++; updateOrderState(); }
+        });
+
+        updateOrderState();
+
+        // Related products
+        const related = products
+          .filter(p => p.id !== product.id && p.category === product.category)
+          .concat(products.filter(p => p.id !== product.id && p.category !== product.category))
+          .slice(0, 4);
+        if (related.length) {
+          document.getElementById('related-section').style.display = 'block';
+          document.getElementById('related-grid').innerHTML = related.map(p => FramX.renderProductCard(p)).join('');
+        }
+      } catch (err) {
+        FramX.showLoadError('product-detail-root', err);
+      }
+    })();
+  </script>
+</body>
+</html>

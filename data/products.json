@@ -1,0 +1,304 @@
+{
+  "_instructions": "Edit prices, sizes, stockStatus ('in_stock', 'out_of_stock', 'made_to_order'), or images directly here. Each size can have its own price! You can also use manage.html to edit visually and download this file.",
+  "categories": [
+    {
+      "id": "cricket",
+      "name": "Cricket Frames",
+      "shortName": "Cricket",
+      "description": "Iconic stadiums, match-winning moments & legend tributes.",
+      "image": "assets/images/cricket-frame.jpg"
+    },
+    {
+      "id": "car",
+      "name": "Car Frames",
+      "shortName": "Cars",
+      "description": "Supercars, JDM legends & motorsport wall art.",
+      "image": "assets/images/car-frame.jpg"
+    },
+    {
+      "id": "bike",
+      "name": "Bike Frames",
+      "shortName": "Bikes",
+      "description": "Superbikes, streetfighters & café racer editions.",
+      "image": "assets/images/bike-frame.jpg"
+    },
+    {
+      "id": "led",
+      "name": "LED Frames",
+      "shortName": "LED Frames",
+      "description": "Backlit & ambient electric-glow framed statement pieces.",
+      "image": "assets/images/led-frame.jpg"
+    },
+    {
+      "id": "anime-gaming",
+      "name": "Anime & Gaming Frames",
+      "shortName": "Anime & Gaming",
+      "description": "Cyber-aesthetic anime, esports & neon gaming prints.",
+      "image": "assets/images/anime-frame.jpg"
+    },
+    {
+      "id": "motivational",
+      "name": "Motivational Frames",
+      "shortName": "Motivational",
+      "description": "Bold discipline & focus typography for desks and gyms.",
+      "image": "assets/images/motivational-frame.jpg"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Photo Frames",
+      "shortName": "Custom Frames",
+      "description": "Your memories, portraits & gifts framed to perfection.",
+      "image": "assets/images/custom-frame.jpg"
+    },
+    {
+      "id": "wall-art",
+      "name": "Wall Art",
+      "shortName": "Wall Art",
+      "description": "3D layered art, geometric minimalism & modern decor.",
+      "image": "assets/images/wall-art.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "FX001",
+      "name": "Virat Kohli Frame",
+      "category": "cricket",
+      "price": 399,
+      "sizes": [
+        { "label": "A4", "price": 399 },
+        { "label": "A3", "price": 699 },
+        { "label": "12x18", "price": 899 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": true,
+      "newArrival": false,
+      "description": "High-definition matte black framed cricket tribute art designed for passionate fans. Printed on 300 GSM archival textured paper with shatter-resistant acrylic glass and ready-to-hang mount.",
+      "material": "Matte Black Engineered Wood + Clear Acrylic",
+      "images": [
+        "assets/images/cricket-frame.jpg",
+        "assets/images/led-frame.jpg",
+        "assets/images/wall-art.jpg"
+      ]
+    },
+    {
+      "id": "FX002",
+      "name": "Apex GT Supercar Frame",
+      "category": "car",
+      "price": 449,
+      "sizes": [
+        { "label": "A4", "price": 449 },
+        { "label": "A3", "price": 749 },
+        { "label": "12x18", "price": 999 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": true,
+      "newArrival": true,
+      "description": "Sleek midnight supercar artwork accented with subtle electric-blue rim lighting. Crafted to bring showroom presence to your bedroom, garage, or gaming setup.",
+      "material": "Matte Black Slim Frame + Anti-Glare Acrylic",
+      "images": [
+        "assets/images/car-frame.jpg",
+        "assets/images/hero-banner.jpg"
+      ]
+    },
+    {
+      "id": "FX003",
+      "name": "Carbon R1 Superbike Frame",
+      "category": "bike",
+      "price": 429,
+      "sizes": [
+        { "label": "A4", "price": 429 },
+        { "label": "A3", "price": 729 },
+        { "label": "12x18", "price": 949 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": true,
+      "newArrival": false,
+      "description": "Aggressive studio-lit superbike frame with razor-sharp contrast and deep blacks. Ideal for riders, enthusiasts, and modern minimalist walls.",
+      "material": "Matte Black Composite Frame + Acrylic Front",
+      "images": [
+        "assets/images/bike-frame.jpg",
+        "assets/images/car-frame.jpg"
+      ]
+    },
+    {
+      "id": "FX004",
+      "name": "Electric Pulse LED Frame",
+      "category": "led",
+      "price": 1299,
+      "sizes": [
+        { "label": "A4", "price": 1299 },
+        { "label": "A3", "price": 1799 },
+        { "label": "12x18", "price": 2199 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": true,
+      "newArrival": true,
+      "description": "Futuristic edge-lit electric blue LED frame that transforms dark rooms into a gallery. Energy-efficient USB-powered illumination with concealed cable routing and touch dimmer.",
+      "material": "Anodized Black Aluminum + LED Light Guide + Acrylic",
+      "images": [
+        "assets/images/led-frame.jpg",
+        "assets/images/hero-banner.jpg"
+      ]
+    },
+    {
+      "id": "FX005",
+      "name": "Cyber Ronin Anime Frame",
+      "category": "anime-gaming",
+      "price": 499,
+      "sizes": [
+        { "label": "A4", "price": 499 },
+        { "label": "A3", "price": 799 },
+        { "label": "12x18", "price": 1099 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": true,
+      "newArrival": true,
+      "description": "Vibrant neon-drenched cyber samurai illustration encased in a deep black gallery border. Built to anchor desks, battlestations, and anime collector shelves.",
+      "material": "Matte Black Wood Frame + UV-Protected Print",
+      "images": [
+        "assets/images/anime-frame.jpg",
+        "assets/images/led-frame.jpg"
+      ]
+    },
+    {
+      "id": "FX006",
+      "name": "Stay Focused Minimal Frame",
+      "category": "motivational",
+      "price": 349,
+      "sizes": [
+        { "label": "A4", "price": 349 },
+        { "label": "A3", "price": 599 },
+        { "label": "12x18", "price": 799 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "description": "High-impact monochrome typography with electric-blue emphasis. Designed to keep your study, office, or home gym locked into daily momentum.",
+      "material": "Matte Black Border + 300 GSM Matte Art Paper",
+      "images": [
+        "assets/images/motivational-frame.jpg",
+        "assets/images/wall-art.jpg"
+      ]
+    },
+    {
+      "id": "FX007",
+      "name": "Signature Custom Photo Frame",
+      "category": "custom",
+      "price": 399,
+      "sizes": [
+        { "label": "6x8", "price": 299 },
+        { "label": "A4", "price": 399 },
+        { "label": "A3", "price": 699 },
+        { "label": "12x18", "price": 899 }
+      ],
+      "stockStatus": "made_to_order",
+      "featured": true,
+      "newArrival": false,
+      "description": "Send your favorite photo on WhatsApp after ordering. We color-grade, optimize resolution, print on archival matte stock, and frame it carefully for gifting or home display.",
+      "material": "Premium Matte Black Frame + White/Black Mount Option",
+      "images": [
+        "assets/images/custom-frame.jpg",
+        "assets/images/motivational-frame.jpg"
+      ]
+    },
+    {
+      "id": "FX008",
+      "name": "Obsidian 3D Geometric Wall Art",
+      "category": "wall-art",
+      "price": 1499,
+      "sizes": [
+        { "label": "A3", "price": 1499 },
+        { "label": "12x18", "price": 1899 },
+        { "label": "18x24", "price": 2699 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": true,
+      "description": "Hand-layered 3D architectural relief panel combining matte obsidian planes with subtle electric-blue edge accents. Creates dramatic depth under natural or room light.",
+      "material": "Layered Matte Composite + Deep Shadowbox Frame",
+      "images": [
+        "assets/images/wall-art.jpg",
+        "assets/images/hero-banner.jpg"
+      ]
+    },
+    {
+      "id": "FX009",
+      "name": "Night Stadium Legend Edition",
+      "category": "cricket",
+      "price": 549,
+      "sizes": [
+        { "label": "A4", "price": 549 },
+        { "label": "A3", "price": 849 },
+        { "label": "12x18", "price": 1149 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": true,
+      "description": "Atmospheric floodlight stadium tribute capturing the electric roar of a night match. Ultra-crisp contrast ideal for living rooms and sports lounges.",
+      "material": "Matte Black Gallery Frame + Acrylic Glass",
+      "images": [
+        "assets/images/cricket-frame.jpg",
+        "assets/images/hero-banner.jpg"
+      ]
+    },
+    {
+      "id": "FX010",
+      "name": "Neon Circuit LED Wall Frame",
+      "category": "led",
+      "price": 1599,
+      "sizes": [
+        { "label": "A4", "price": 1599 },
+        { "label": "A3", "price": 2099 }
+      ],
+      "stockStatus": "out_of_stock",
+      "featured": false,
+      "newArrival": false,
+      "description": "Limited-batch geometric LED glow frame designed for dark desk setups and streaming backdrops. Currently out of stock — message us on WhatsApp to reserve the next batch.",
+      "material": "Brushed Black Metal + Programmable Blue LED Strip",
+      "images": [
+        "assets/images/led-frame.jpg",
+        "assets/images/anime-frame.jpg"
+      ]
+    },
+    {
+      "id": "FX011",
+      "name": "Midnight Drift Coupe Frame",
+      "category": "car",
+      "price": 479,
+      "sizes": [
+        { "label": "A4", "price": 479 },
+        { "label": "A3", "price": 779 },
+        { "label": "12x18", "price": 1049 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "description": "Rain-slicked midnight JDM coupe framed in razor-thin matte black. Deep shadows and electric-blue reflections create an unmistakable modern aesthetic.",
+      "material": "Matte Black Frame + Scratch-Resistant Acrylic",
+      "images": [
+        "assets/images/car-frame.jpg",
+        "assets/images/bike-frame.jpg"
+      ]
+    },
+    {
+      "id": "FX012",
+      "name": "Discipline Over Motivation Frame",
+      "category": "motivational",
+      "price": 379,
+      "sizes": [
+        { "label": "A4", "price": 379 },
+        { "label": "A3", "price": 629 },
+        { "label": "12x18", "price": 849 }
+      ],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": true,
+      "description": "Sharp Swiss-inspired typographic art framed for founders, students, and athletes. High-contrast black and white layout with a crisp blue signature line.",
+      "material": "Matte Black Frame + Archival Matte Stock",
+      "images": [
+        "assets/images/motivational-frame.jpg",
+        "assets/images/custom-frame.jpg"
+      ]
+    }
+  ]
+}
