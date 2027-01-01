@@ -1,304 +1,439 @@
 {
-  "_instructions": "Edit prices, sizes, stockStatus ('in_stock', 'out_of_stock', 'made_to_order'), or images directly here. Each size can have its own price! You can also use manage.html to edit visually and download this file.",
+  "_instructions": "Edit prices, sizes, stockStatus ('in_stock', 'out_of_stock', 'made_to_order'), or images directly here. You can also use manage.html to edit visually and download this file.",
   "categories": [
+    {
+      "id": "3d-car",
+      "name": "3D Car Frames",
+      "shortName": "3D Cars",
+      "description": "Miniature 3D diecast cars mounted inside matte-black frames.",
+      "image": "assets/catalog/fx001.jpg"
+    },
+    {
+      "id": "3d-cartoon",
+      "name": "3D Figure & Cartoon",
+      "shortName": "3D Figures",
+      "description": "Raised 3D superhero & character figure frames.",
+      "image": "assets/catalog/fx004.jpg"
+    },
+    {
+      "id": "car",
+      "name": "Car Poster Frames",
+      "shortName": "Car Posters",
+      "description": "BMW, Ferrari, Mustang & midnight motorsport prints.",
+      "image": "assets/catalog/fx007.jpg"
+    },
     {
       "id": "cricket",
       "name": "Cricket Frames",
       "shortName": "Cricket",
-      "description": "Iconic stadiums, match-winning moments & legend tributes.",
-      "image": "assets/images/cricket-frame.jpg"
+      "description": "Virat Kohli, Rohit Sharma & MS Dhoni tribute frames.",
+      "image": "assets/catalog/fx011.jpg"
     },
     {
-      "id": "car",
-      "name": "Car Frames",
-      "shortName": "Cars",
-      "description": "Supercars, JDM legends & motorsport wall art.",
-      "image": "assets/images/car-frame.jpg"
+      "id": "devotional",
+      "name": "Devotional & Spiritual",
+      "shortName": "Devotional",
+      "description": "Shri Krishna, Radha Krishna, Hanuman Ji, Mahadev, Maa Durga & Ganesh Ji.",
+      "image": "assets/catalog/fx020.jpg"
     },
     {
-      "id": "bike",
-      "name": "Bike Frames",
-      "shortName": "Bikes",
-      "description": "Superbikes, streetfighters & café racer editions.",
-      "image": "assets/images/bike-frame.jpg"
-    },
-    {
-      "id": "led",
-      "name": "LED Frames",
-      "shortName": "LED Frames",
-      "description": "Backlit & ambient electric-glow framed statement pieces.",
-      "image": "assets/images/led-frame.jpg"
-    },
-    {
-      "id": "anime-gaming",
-      "name": "Anime & Gaming Frames",
-      "shortName": "Anime & Gaming",
-      "description": "Cyber-aesthetic anime, esports & neon gaming prints.",
-      "image": "assets/images/anime-frame.jpg"
-    },
-    {
-      "id": "motivational",
-      "name": "Motivational Frames",
-      "shortName": "Motivational",
-      "description": "Bold discipline & focus typography for desks and gyms.",
-      "image": "assets/images/motivational-frame.jpg"
-    },
-    {
-      "id": "custom",
-      "name": "Custom Photo Frames",
-      "shortName": "Custom Frames",
-      "description": "Your memories, portraits & gifts framed to perfection.",
-      "image": "assets/images/custom-frame.jpg"
-    },
-    {
-      "id": "wall-art",
-      "name": "Wall Art",
-      "shortName": "Wall Art",
-      "description": "3D layered art, geometric minimalism & modern decor.",
-      "image": "assets/images/wall-art.jpg"
+      "id": "sports-movies",
+      "name": "Football & Movies",
+      "shortName": "Football & Movies",
+      "description": "Messi, CR7 Ronaldo & iconic cinema prints.",
+      "image": "assets/catalog/fx017.jpg"
     }
   ],
   "products": [
     {
       "id": "FX001",
-      "name": "Virat Kohli Frame",
-      "category": "cricket",
-      "price": 399,
-      "sizes": [
-        { "label": "A4", "price": 399 },
-        { "label": "A3", "price": 699 },
-        { "label": "12x18", "price": 899 }
-      ],
+      "name": "White Mahindra Thar 3D Diecast Frame",
+      "category": "3d-car",
+      "price": 649,
+      "sizes": [{ "label": "Standard", "price": 649 }],
       "stockStatus": "in_stock",
       "featured": true,
-      "newArrival": false,
-      "description": "High-definition matte black framed cricket tribute art designed for passionate fans. Printed on 300 GSM archival textured paper with shatter-resistant acrylic glass and ready-to-hang mount.",
-      "material": "Matte Black Engineered Wood + Clear Acrylic",
-      "images": [
-        "assets/images/cricket-frame.jpg",
-        "assets/images/led-frame.jpg",
-        "assets/images/wall-art.jpg"
-      ]
+      "newArrival": true,
+      "material": "Matte Black Frame + White Diecast Thar Miniature",
+      "description": "Signature 3D wall frame featuring a mounted white Mahindra Thar miniature diecast car on a sleek dark road backdrop. A standout centerpiece for bedrooms, desks, and Thar lovers.",
+      "images": ["assets/catalog/fx001.jpg", "assets/catalog/fx001-2.jpg", "assets/catalog/fx001-3.jpg"]
     },
     {
       "id": "FX002",
-      "name": "Apex GT Supercar Frame",
-      "category": "car",
-      "price": 449,
-      "sizes": [
-        { "label": "A4", "price": 449 },
-        { "label": "A3", "price": 749 },
-        { "label": "12x18", "price": 999 }
-      ],
+      "name": "Hot Wheels Batman Batmobile 3D Car Frame",
+      "category": "3d-car",
+      "price": 549,
+      "sizes": [{ "label": "Standard", "price": 549 }],
       "stockStatus": "in_stock",
       "featured": true,
       "newArrival": true,
-      "description": "Sleek midnight supercar artwork accented with subtle electric-blue rim lighting. Crafted to bring showroom presence to your bedroom, garage, or gaming setup.",
-      "material": "Matte Black Slim Frame + Anti-Glare Acrylic",
-      "images": [
-        "assets/images/car-frame.jpg",
-        "assets/images/hero-banner.jpg"
-      ]
+      "material": "Matte Black Frame + Mounted Diecast Batmobile",
+      "description": "Dark comic-edition Batman frame complete with a mounted 3D diecast Batmobile car. Built for collectors, gaming setups, and superhero fans.",
+      "images": ["assets/catalog/fx002.jpg", "assets/catalog/fx002-2.jpg"]
     },
     {
       "id": "FX003",
-      "name": "Carbon R1 Superbike Frame",
-      "category": "bike",
-      "price": 429,
-      "sizes": [
-        { "label": "A4", "price": 429 },
-        { "label": "A3", "price": 729 },
-        { "label": "12x18", "price": 949 }
-      ],
+      "name": "Smoke Drift Dark Batmobile 3D Car Frame",
+      "category": "3d-car",
+      "price": 549,
+      "sizes": [{ "label": "Standard", "price": 549 }],
       "stockStatus": "in_stock",
-      "featured": true,
-      "newArrival": false,
-      "description": "Aggressive studio-lit superbike frame with razor-sharp contrast and deep blacks. Ideal for riders, enthusiasts, and modern minimalist walls.",
-      "material": "Matte Black Composite Frame + Acrylic Front",
-      "images": [
-        "assets/images/bike-frame.jpg",
-        "assets/images/car-frame.jpg"
-      ]
+      "featured": false,
+      "newArrival": true,
+      "material": "Matte Black Frame + 3D Miniature Car",
+      "description": "Dynamic red-stripe smoke-drift artwork paired with a real mounted dark miniature car for eye-catching 3D depth.",
+      "images": ["assets/catalog/fx003.jpg"]
     },
     {
       "id": "FX004",
-      "name": "Electric Pulse LED Frame",
-      "category": "led",
-      "price": 1299,
-      "sizes": [
-        { "label": "A4", "price": 1299 },
-        { "label": "A3", "price": 1799 },
-        { "label": "12x18", "price": 2199 }
-      ],
+      "name": "Spider-Man 3D Figure Frame",
+      "category": "3d-cartoon",
+      "price": 549,
+      "sizes": [{ "label": "Standard", "price": 549 }],
       "stockStatus": "in_stock",
       "featured": true,
       "newArrival": true,
-      "description": "Futuristic edge-lit electric blue LED frame that transforms dark rooms into a gallery. Energy-efficient USB-powered illumination with concealed cable routing and touch dimmer.",
-      "material": "Anodized Black Aluminum + LED Light Guide + Acrylic",
-      "images": [
-        "assets/images/led-frame.jpg",
-        "assets/images/hero-banner.jpg"
-      ]
+      "material": "Matte Black Frame + Mounted 3D Figure",
+      "description": "Bold crimson-red Spider emblem frame with a mounted 3D Spider-Man action figure. An instant favorite for kids, teens, and Marvel fans.",
+      "images": ["assets/catalog/fx004.jpg", "assets/catalog/fx004-2.jpg"]
     },
     {
       "id": "FX005",
-      "name": "Cyber Ronin Anime Frame",
-      "category": "anime-gaming",
-      "price": 499,
-      "sizes": [
-        { "label": "A4", "price": 499 },
-        { "label": "A3", "price": 799 },
-        { "label": "12x18", "price": 1099 }
-      ],
+      "name": "Captain America 3D Figure Frame",
+      "category": "3d-cartoon",
+      "price": 549,
+      "sizes": [{ "label": "Standard", "price": 549 }],
       "stockStatus": "in_stock",
       "featured": true,
-      "newArrival": true,
-      "description": "Vibrant neon-drenched cyber samurai illustration encased in a deep black gallery border. Built to anchor desks, battlestations, and anime collector shelves.",
-      "material": "Matte Black Wood Frame + UV-Protected Print",
-      "images": [
-        "assets/images/anime-frame.jpg",
-        "assets/images/led-frame.jpg"
-      ]
+      "newArrival": false,
+      "material": "Matte Black Frame + Mounted 3D Figure",
+      "description": "High-contrast Captain America poster frame paired with a mounted 3D Captain America figure holding his iconic shield.",
+      "images": ["assets/catalog/fx005.jpg", "assets/catalog/fx005-2.jpg"]
     },
     {
       "id": "FX006",
-      "name": "Stay Focused Minimal Frame",
-      "category": "motivational",
-      "price": 349,
-      "sizes": [
-        { "label": "A4", "price": 349 },
-        { "label": "A3", "price": 599 },
-        { "label": "12x18", "price": 799 }
-      ],
+      "name": "Black Armored Hero 3D Figure Frame",
+      "category": "3d-cartoon",
+      "price": 549,
+      "sizes": [{ "label": "Standard", "price": 549 }],
       "stockStatus": "in_stock",
       "featured": false,
       "newArrival": false,
-      "description": "High-impact monochrome typography with electric-blue emphasis. Designed to keep your study, office, or home gym locked into daily momentum.",
-      "material": "Matte Black Border + 300 GSM Matte Art Paper",
-      "images": [
-        "assets/images/motivational-frame.jpg",
-        "assets/images/wall-art.jpg"
-      ]
+      "material": "Matte Black Frame + Mounted 3D Action Figure",
+      "description": "Minimalist dark-backdrop shadowbox frame showcasing a mounted black-and-gold armored 3D action figure.",
+      "images": ["assets/catalog/fx006.jpg", "assets/catalog/fx006-2.jpg"]
     },
     {
       "id": "FX007",
-      "name": "Signature Custom Photo Frame",
-      "category": "custom",
-      "price": 399,
-      "sizes": [
-        { "label": "6x8", "price": 299 },
-        { "label": "A4", "price": 399 },
-        { "label": "A3", "price": 699 },
-        { "label": "12x18", "price": 899 }
-      ],
-      "stockStatus": "made_to_order",
-      "featured": true,
-      "newArrival": false,
-      "description": "Send your favorite photo on WhatsApp after ordering. We color-grade, optimize resolution, print on archival matte stock, and frame it carefully for gifting or home display.",
-      "material": "Premium Matte Black Frame + White/Black Mount Option",
-      "images": [
-        "assets/images/custom-frame.jpg",
-        "assets/images/motivational-frame.jpg"
-      ]
+      "name": "BMW M4 GT3 Motorsport Frame",
+      "category": "car",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": true,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Crisp motorsport spec-sheet style BMW M4 GT3 framed wall print designed for car enthusiasts and modern desk setups.",
+      "images": ["assets/catalog/fx007.jpg", "assets/catalog/fx007-2.jpg"]
     },
     {
       "id": "FX008",
-      "name": "Obsidian 3D Geometric Wall Art",
-      "category": "wall-art",
-      "price": 1499,
-      "sizes": [
-        { "label": "A3", "price": 1499 },
-        { "label": "12x18", "price": 1899 },
-        { "label": "18x24", "price": 2699 }
-      ],
+      "name": "Ferrari SF26 Formula 1 Frame",
+      "category": "car",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
       "stockStatus": "in_stock",
-      "featured": false,
-      "newArrival": true,
-      "description": "Hand-layered 3D architectural relief panel combining matte obsidian planes with subtle electric-blue edge accents. Creates dramatic depth under natural or room light.",
-      "material": "Layered Matte Composite + Deep Shadowbox Frame",
-      "images": [
-        "assets/images/wall-art.jpg",
-        "assets/images/hero-banner.jpg"
-      ]
+      "featured": true,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Clean white Formula 1 editorial poster featuring the Ferrari SF26 race car in a sharp matte-black border.",
+      "images": ["assets/catalog/fx008.jpg", "assets/catalog/fx008-2.jpg"]
     },
     {
       "id": "FX009",
-      "name": "Night Stadium Legend Edition",
-      "category": "cricket",
-      "price": 549,
-      "sizes": [
-        { "label": "A4", "price": 549 },
-        { "label": "A3", "price": 849 },
-        { "label": "12x18", "price": 1149 }
-      ],
+      "name": "Red Mustang Tunnel Edition Frame",
+      "category": "car",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
       "stockStatus": "in_stock",
       "featured": false,
-      "newArrival": true,
-      "description": "Atmospheric floodlight stadium tribute capturing the electric roar of a night match. Ultra-crisp contrast ideal for living rooms and sports lounges.",
-      "material": "Matte Black Gallery Frame + Acrylic Glass",
-      "images": [
-        "assets/images/cricket-frame.jpg",
-        "assets/images/hero-banner.jpg"
-      ]
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Aggressive front-view red Mustang framed inside a moody modern architectural tunnel.",
+      "images": ["assets/catalog/fx009.jpg", "assets/catalog/fx009-2.jpg"]
     },
     {
       "id": "FX010",
-      "name": "Neon Circuit LED Wall Frame",
-      "category": "led",
-      "price": 1599,
-      "sizes": [
-        { "label": "A4", "price": 1599 },
-        { "label": "A3", "price": 2099 }
-      ],
-      "stockStatus": "out_of_stock",
+      "name": "Midnight Red Sunset GTR Car Frame",
+      "category": "car",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
       "featured": false,
       "newArrival": false,
-      "description": "Limited-batch geometric LED glow frame designed for dark desk setups and streaming backdrops. Currently out of stock — message us on WhatsApp to reserve the next batch.",
-      "material": "Brushed Black Metal + Programmable Blue LED Strip",
-      "images": [
-        "assets/images/led-frame.jpg",
-        "assets/images/anime-frame.jpg"
-      ]
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Atmospheric Japanese sunset aesthetic sports car frame with deep crimson skies and glowing tail lights.",
+      "images": ["assets/catalog/fx010.jpg", "assets/catalog/fx010-2.jpg"]
     },
     {
       "id": "FX011",
-      "name": "Midnight Drift Coupe Frame",
-      "category": "car",
-      "price": 479,
-      "sizes": [
-        { "label": "A4", "price": 479 },
-        { "label": "A3", "price": 779 },
-        { "label": "12x18", "price": 1049 }
-      ],
+      "name": "King Kohli Trophy Edition Frame",
+      "category": "cricket",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
       "stockStatus": "in_stock",
-      "featured": false,
+      "featured": true,
       "newArrival": false,
-      "description": "Rain-slicked midnight JDM coupe framed in razor-thin matte black. Deep shadows and electric-blue reflections create an unmistakable modern aesthetic.",
-      "material": "Matte Black Frame + Scratch-Resistant Acrylic",
-      "images": [
-        "assets/images/car-frame.jpg",
-        "assets/images/bike-frame.jpg"
-      ]
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Iconic red-backdrop framed portrait celebrating King Kohli lifting the championship trophy.",
+      "images": ["assets/catalog/fx011.jpg", "assets/catalog/fx011-2.jpg"]
     },
     {
       "id": "FX012",
-      "name": "Discipline Over Motivation Frame",
-      "category": "motivational",
-      "price": 379,
-      "sizes": [
-        { "label": "A4", "price": 379 },
-        { "label": "A3", "price": 629 },
-        { "label": "12x18", "price": 849 }
-      ],
+      "name": "Virat Kohli & Rohit Sharma Duo Frame",
+      "category": "cricket",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
       "stockStatus": "in_stock",
       "featured": false,
-      "newArrival": true,
-      "description": "Sharp Swiss-inspired typographic art framed for founders, students, and athletes. High-contrast black and white layout with a crisp blue signature line.",
-      "material": "Matte Black Frame + Archival Matte Stock",
-      "images": [
-        "assets/images/motivational-frame.jpg",
-        "assets/images/custom-frame.jpg"
-      ]
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Classic Indian cricket partnership celebration framed in sleek matte black.",
+      "images": ["assets/catalog/fx012.jpg", "assets/catalog/fx012-2.jpg"]
+    },
+    {
+      "id": "FX013",
+      "name": "Virat Kohli Blue Jersey Collage Frame",
+      "category": "cricket",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Monochrome career highlights collage behind Virat Kohli in full color Team India blue.",
+      "images": ["assets/catalog/fx013.jpg", "assets/catalog/fx013-2.jpg"]
+    },
+    {
+      "id": "FX014",
+      "name": "Virat Kohli #18 Test Legend Frame",
+      "category": "cricket",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Clean minimalist white-background Test cricket tribute featuring Virat Kohli #18.",
+      "images": ["assets/catalog/fx014.jpg", "assets/catalog/fx014-2.jpg"]
+    },
+    {
+      "id": "FX015",
+      "name": "Rohit Sharma #45 Collage Frame",
+      "category": "cricket",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Vibrant Hitman #45 multi-shot collage frame celebrating Rohit Sharma's greatest moments.",
+      "images": ["assets/catalog/fx015.jpg", "assets/catalog/fx015-2.jpg"]
+    },
+    {
+      "id": "FX016",
+      "name": "MS Dhoni #7 Yellow Collage Frame",
+      "category": "cricket",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Tribute frame to Captain Cool #7 in signature yellow over a monochrome career montage.",
+      "images": ["assets/catalog/fx016.jpg", "assets/catalog/fx016-2.jpg"]
+    },
+    {
+      "id": "FX017",
+      "name": "Lionel Messi GOAT Edition Frame",
+      "category": "sports-movies",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Clean Argentina-blue GOAT poster frame celebrating Lionel Messi.",
+      "images": ["assets/catalog/fx017.jpg", "assets/catalog/fx017-2.jpg"]
+    },
+    {
+      "id": "FX018",
+      "name": "Cristiano Ronaldo CR7 Action Frame",
+      "category": "sports-movies",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "High-energy CR7 red-and-white editorial poster frame built for football fans.",
+      "images": ["assets/catalog/fx018.jpg", "assets/catalog/fx018-2.jpg"]
+    },
+    {
+      "id": "FX019",
+      "name": "John Wick Classic Mustang Frame",
+      "category": "sports-movies",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Minimalist cinema poster frame featuring John Wick beside his classic car and dog.",
+      "images": ["assets/catalog/fx019.jpg"]
+    },
+    {
+      "id": "FX020",
+      "name": "Shri Krishna Divine Blue Aura Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Serene blue-aura artwork of Shri Krishna with Sanskrit shloka in crisp matte-black framing.",
+      "images": ["assets/catalog/fx020.jpg", "assets/catalog/fx020-2.jpg"]
+    },
+    {
+      "id": "FX021",
+      "name": "Hanuman Ji Chalisa Quote Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": true,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Powerful smoky-red devotional artwork of Hanuman Ji with inspiring Chalisa verse.",
+      "images": ["assets/catalog/fx021.jpg", "assets/catalog/fx021-2.jpg"]
+    },
+    {
+      "id": "FX022",
+      "name": "Radha Krishna Aesthetic Collage Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Modern aesthetic multi-illustration collage of Radha Krishna for peaceful bedroom or study walls.",
+      "images": ["assets/catalog/fx022.jpg", "assets/catalog/fx022-2.jpg", "assets/catalog/fx022-3.jpg"]
+    },
+    {
+      "id": "FX023",
+      "name": "Shiv Parvati Celestial Clouds Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Graceful celestial illustration of Lord Shiva and Mata Parvati under a full moon backdrop.",
+      "images": ["assets/catalog/fx023.jpg", "assets/catalog/fx023-2.jpg"]
+    },
+    {
+      "id": "FX024",
+      "name": "Shree Ganesh Blessing Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Warm sacred portrait of Shree Ganesh framed against soft blue cosmic smoke.",
+      "images": ["assets/catalog/fx024.jpg", "assets/catalog/fx024-2.jpg"]
+    },
+    {
+      "id": "FX025",
+      "name": "Maa Durga Divine Portrait Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Radiant close-up devotional portrait of Maa Durga bathed in festive golden bokeh light.",
+      "images": ["assets/catalog/fx025.jpg", "assets/catalog/fx025-2.jpg"]
+    },
+    {
+      "id": "FX026",
+      "name": "Mahabharat Krishna Arjun Chariot Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Grand Mahabharat chariot artwork depicting Shri Krishna and Arjun in glowing cosmic detail.",
+      "images": ["assets/catalog/fx026.jpg", "assets/catalog/fx026-2.jpg"]
+    },
+    {
+      "id": "FX027",
+      "name": "Radha Krishna Mantra Orange Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Bright saffron-orange Radha Krishna frame inscribed with the sacred Krishna mantra.",
+      "images": ["assets/catalog/fx027.jpg", "assets/catalog/fx027-2.jpg"]
+    },
+    {
+      "id": "FX028",
+      "name": "Lord Krishna Black & Gold Bansuri Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Striking black-and-gold Krishna Bansuri art surrounded by sacred peacock feathers and Radha mantra.",
+      "images": ["assets/catalog/fx028.jpg", "assets/catalog/fx028-2.jpg"]
+    },
+    {
+      "id": "FX029",
+      "name": "Mahadev Antah Asti Prarambh Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Atmospheric sunset silhouette of Mahadev with 'The End Is The Beginning' quote.",
+      "images": ["assets/catalog/fx029.jpg", "assets/catalog/fx029-2.jpg"]
+    },
+    {
+      "id": "FX030",
+      "name": "Radha Krishna & Shiv Parvati Believe Frame",
+      "category": "devotional",
+      "price": 299,
+      "sizes": [{ "label": "Standard", "price": 299 }],
+      "stockStatus": "in_stock",
+      "featured": false,
+      "newArrival": false,
+      "material": "Matte Black Frame + High-Definition Print",
+      "description": "Vibrant spiritual fusion artwork combining Radha Krishna and Shiv Parvati with golden sunset hues.",
+      "images": ["assets/catalog/fx030.jpg"]
     }
   ]
 }
